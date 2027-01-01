@@ -54,11 +54,25 @@ re:([0-9])rt \sqrt[[[0]]]{$0}$1
 
 **Trailing spaces belong to the expansion.** Do not let your editor strip them.
 
-## 使用 / Use
+## 上游约定 / Upstream
 
-插件打包时带上某个固定提交的 `rules/`，运行时不联网下载。这样改错一条规则不会立刻影响所有人。
+这里是所有公式替换规则的上游，其他项目都以它为准：
 
-Bundle `rules/` from a fixed commit when you package a plugin. Do not download it at run time, so that one wrong rule cannot reach everyone at once.
+- 新增、修改或删除默认规则，先改这里，再同步到各项目。不要在下游项目里直接改默认规则。
+- 下游打包时带上某个固定提交的 `rules/`，并记下提交编号，运行时不联网下载。这样改错一条规则不会立刻影响所有人。
+- 下游用 `tests/cases.json` 核对自己的引擎。改变某条规则的结果时，一并更新用例。
+- 用户自己的规则留在各编辑器的设置里，优先于这里的规则。
+
+This repository is the upstream for all math shortcuts. Other projects follow it:
+
+- Add, change or remove default rules here first, then sync them. Do not edit the defaults in a downstream project.
+- Bundle `rules/` from a fixed commit, record that commit, and do not download rules at run time. One wrong rule then cannot reach everyone at once.
+- Check your engine against `tests/cases.json`. Update the cases when a rule changes its result.
+- Users' own rules stay in the settings of each editor and take precedence.
+
+| 下游 / Downstream | 同步方式 / Sync |
+| --- | --- |
+| [Mathdown](https://github.com/skq1998/zotero-md-annotations) (Zotero) | `python3 -B update_rules.py <skq-snippet>` |
 
 改规则后，用 [Mathdown](https://github.com/skq1998/zotero-md-annotations) 的引擎核对：
 
