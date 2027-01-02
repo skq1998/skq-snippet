@@ -669,7 +669,7 @@ snippet tp "" iA
 endsnippet
 
 context "math()"
-snippet opt "" iA
+snippet (?<!pr)opt "" irA
 ^{*}
 endsnippet
 
@@ -759,6 +759,83 @@ context "math()"
 snippet def "" wA
 \overset{\mathrm{def}}{=} 
 endsnippet
+
+# Symbols by name
+context "math()"
+snippet otimes "" wA
+\otimes 
+endsnippet
+
+context "math()"
+snippet oplus "" wA
+\oplus 
+endsnippet
+
+context "math()"
+snippet times "" wA
+\times 
+endsnippet
+
+context "math()"
+snippet approx "" wA
+\approx 
+endsnippet
+
+context "math()"
+snippet propto "" wA
+\propto 
+endsnippet
+
+context "math()"
+snippet langle "" wA
+\langle 
+endsnippet
+
+context "math()"
+snippet rangle "" wA
+\rangle 
+endsnippet
+
+context "math()"
+snippet prop "" w
+\propto 
+endsnippet
+
+# The word inf expands before the name is complete.
+context "math()"
+snippet '\inf ty' "" iA
+\infty 
+endsnippet
+
+# Hermitian conjugate: adag, also typed after ^
+context "math()"
+snippet dag "" iA
+^\dagger 
+endsnippet
+
+context "math()"
+snippet ^dag "" iA
+^\dagger 
+endsnippet
+
+context "math()"
+snippet '^\dagger ger' "" iA
+^\dagger 
+endsnippet
+
+# These win over the accents for h and c.
+priority 1
+context "math()"
+snippet hbar "" iA
+\hbar 
+endsnippet
+
+context "math()"
+snippet cdot "" wA
+\cdot 
+endsnippet
+
+priority 0
 
 # Longer templates
 context "math()"
